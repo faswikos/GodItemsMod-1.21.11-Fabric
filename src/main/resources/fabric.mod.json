@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "goditemsmod",
+  "version": "${version}",
+  "name": "God Items",
+  "description": "A Fabric mod adding ruby materials and powerful mining tools.",
+  "authors": ["faswikos"],
+  "environment": "*",
+  "entrypoints": { "main": ["com.faswikos.goditems.GodItemsMod"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
