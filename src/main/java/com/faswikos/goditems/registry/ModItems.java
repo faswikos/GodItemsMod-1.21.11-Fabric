@@ -14,22 +14,25 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ToolMaterial;
 
 public final class ModItems {
     private ModItems() {}
 
     public static final ToolMaterial GOD_TOOL_MATERIAL = new ToolMaterial(
-            BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 100000, 24.0F, 4.0F, 30,
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+            100000,
+            24.0F,
+            4.0F,
+            30,
             ItemTags.REPAIRS_NETHERITE_ARMOR
     );
 
-    public static final Item RUBY = register("ruby", new Item.Properties());
-    public static final Item DIAMOND_STICK = register("diamond_stick", new Item.Properties());
+    public static final Item RUBY = register("ruby", Item::new, new Item.Properties());
+    public static final Item DIAMOND_STICK = register("diamond_stick", Item::new, new Item.Properties());
     public static final Item GOD_PICKAXE = register(
             "god_pickaxe",
-            settings -> new PickaxeItem(GOD_TOOL_MATERIAL, 4.0F, -2.8F, settings),
+            settings -> new Item(settings.pickaxe(GOD_TOOL_MATERIAL, 4.0F, -2.8F)),
             new Item.Properties().durability(100000)
     );
 
@@ -46,22 +49,20 @@ public final class ModItems {
                 output.accept(GOD_PICKAXE);
                 output.accept(ModBlocks.RUBY_BLOCK);
                 output.accept(ModBlocks.OBSIDIAN_CRAFTING_TABLE);
-            }).build();
+            })
+            .build();
 
-    private static Item register(String name, Item.Properties properties) {
+    public static <T extends Item> T register(
+            String name,
+            java.util.function.Function<Item.Properties, T> factory,
+            Item.Properties properties
+    ) {
         ResourceKey<Item> key = ResourceKey.create(
-                Registries.ITEM, Identifier.fromNamespaceAndPath(GodItemsMod.MOD_ID, name)
+                Registries.ITEM,
+                Identifier.fromNamespaceAndPath(GodItemsMod.MOD_ID, name)
         );
-        return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key)));
-    }
-
-    private static Item register(String name,
-            java.util.function.Function<Item.Properties, Item> factory,
-            Item.Properties properties) {
-        ResourceKey<Item> key = ResourceKey.create(
-                Registries.ITEM, Identifier.fromNamespaceAndPath(GodItemsMod.MOD_ID, name)
-        );
-        return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+        T item = factory.apply(properties.setId(key));
+        return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
     public static void initialize() {
