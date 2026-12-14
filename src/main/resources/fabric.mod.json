@@ -6,7 +6,10 @@
   "description": "A Fabric mod adding ruby materials and powerful mining tools.",
   "authors": ["faswikos"],
   "environment": "*",
-  "entrypoints": { "main": ["com.faswikos.goditems.GodItemsMod"] },
+  "entrypoints": {
+    "main": ["com.faswikos.goditems.GodItemsMod"],
+    "client": ["com.faswikos.goditems.client.GodItemsClient"]
+  },
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
