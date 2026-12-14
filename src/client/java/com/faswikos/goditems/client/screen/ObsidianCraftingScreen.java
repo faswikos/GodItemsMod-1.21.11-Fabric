@@ -1,7 +1,7 @@
 package com.faswikos.goditems.client.screen;
 
 import com.faswikos.goditems.menu.ObsidianCraftingMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -24,13 +24,7 @@ public final class ObsidianCraftingScreen extends AbstractContainerScreen<Obsidi
     }
 
     @Override
-    public void extractBackground(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta
-    ) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 TEXTURE,
@@ -41,7 +35,8 @@ public final class ObsidianCraftingScreen extends AbstractContainerScreen<Obsidi
                 this.imageWidth,
                 this.imageHeight,
                 256,
-                256
+                256,
+                -1
         );
     }
 }
