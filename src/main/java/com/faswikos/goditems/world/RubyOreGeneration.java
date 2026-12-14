@@ -18,8 +18,9 @@ public final class RubyOreGeneration {
     );
 
     public static void register() {
+        // Ruby ore is intentionally rare and only generates in the Nether.
         BiomeModifications.addFeature(
-                BiomeSelectors.foundInOverworld(),
+                BiomeSelectors.foundInTheNether(),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 RUBY_ORE_PLACED
         );
