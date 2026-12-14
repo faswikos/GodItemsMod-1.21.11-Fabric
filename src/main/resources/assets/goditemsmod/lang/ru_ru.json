@@ -4,5 +4,6 @@
   "item.goditemsmod.god_pickaxe": "God Pickaxe",
   "block.goditemsmod.ruby_block": "Рубиновый блок",
   "block.goditemsmod.obsidian_crafting_table": "Обсидиановый верстак",
-  "itemGroup.goditemsmod": "Вещи Бога"
+  "itemGroup.goditemsmod": "Вещи Бога",
+  "block.goditemsmod.ruby_ore": "Рубиновая руда"
 }

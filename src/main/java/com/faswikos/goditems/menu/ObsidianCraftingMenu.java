@@ -81,11 +81,48 @@ public final class ObsidianCraftingMenu extends AbstractContainerMenu implements
 
     private void updateResult() {
         ItemStack output = ItemStack.EMPTY;
-        if (matchesRubyBlock()) {
+        if (matchesGodPickaxe()) {
+            output = new ItemStack(ModItems.GOD_PICKAXE);
+        } else if (matchesDiamondStick()) {
+            output = new ItemStack(ModItems.DIAMOND_STICK);
+        } else if (matchesRubyBlock()) {
             output = new ItemStack(ModBlocks.RUBY_BLOCK);
         }
         result.setItem(0, output);
         broadcastChanges();
+    }
+
+    // God Pickaxe: R R R / . DiamondStick . / . DiamondStick .
+    private boolean matchesGodPickaxe() {
+        return isItem(0, ModItems.RUBY)
+                && isItem(1, ModItems.RUBY)
+                && isItem(2, ModItems.RUBY)
+                && isEmpty(3)
+                && isItem(4, ModItems.DIAMOND_STICK)
+                && isEmpty(5)
+                && isEmpty(6)
+                && isItem(7, ModItems.DIAMOND_STICK)
+                && isEmpty(8);
+    }
+
+    // Diamond Stick: 8 diamonds around one stick.
+    private boolean matchesDiamondStick() {
+        for (int i = 0; i < GRID_SIZE; i++) {
+            if (i == 4) {
+                if (!isItem(i, net.minecraft.world.item.Items.STICK)) return false;
+            } else if (!isItem(i, net.minecraft.world.item.Items.DIAMOND)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean isItem(int slot, net.minecraft.world.item.Item item) {
+        return input.getItem(slot).is(item);
+    }
+
+    private boolean isEmpty(int slot) {
+        return input.getItem(slot).isEmpty();
     }
 
     // Material recipe: 9 rubies -> 1 ruby block.
@@ -99,7 +136,13 @@ public final class ObsidianCraftingMenu extends AbstractContainerMenu implements
     }
 
     private void consumeIngredients(ItemStack crafted) {
-        if (crafted.is(ModBlocks.RUBY_BLOCK.asItem())) {
+        if (crafted.is(ModItems.GOD_PICKAXE)) {
+            input.removeItem(0, 1);
+            input.removeItem(1, 1);
+            input.removeItem(2, 1);
+            input.removeItem(4, 1);
+            input.removeItem(7, 1);
+        } else if (crafted.is(ModItems.DIAMOND_STICK) || crafted.is(ModBlocks.RUBY_BLOCK.asItem())) {
             for (int i = 0; i < GRID_SIZE; i++) {
                 input.removeItem(i, 1);
             }

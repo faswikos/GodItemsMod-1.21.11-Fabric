@@ -47,6 +47,7 @@ public final class ModItems {
                 output.accept(RUBY);
                 output.accept(DIAMOND_STICK);
                 output.accept(GOD_PICKAXE);
+                output.accept(ModBlocks.RUBY_ORE);
                 output.accept(ModBlocks.RUBY_BLOCK);
                 output.accept(ModBlocks.OBSIDIAN_CRAFTING_TABLE);
             })

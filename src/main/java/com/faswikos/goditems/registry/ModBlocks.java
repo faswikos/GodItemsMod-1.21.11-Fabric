@@ -18,6 +18,12 @@ import java.util.function.Function;
 public final class ModBlocks {
     private ModBlocks() {}
 
+    public static final Block RUBY_ORE = registerBlock(
+            "ruby_ore",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE),
+            Block::new
+    );
+
     public static final Block RUBY_BLOCK = registerBlock(
             "ruby_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK),
