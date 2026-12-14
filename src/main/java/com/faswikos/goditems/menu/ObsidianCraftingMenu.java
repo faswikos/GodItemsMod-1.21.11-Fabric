@@ -12,9 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public final class ObsidianCraftingMenu extends AbstractContainerMenu implements ContainerListener {
     private static final int GRID_SIZE = 9;
@@ -83,35 +81,25 @@ public final class ObsidianCraftingMenu extends AbstractContainerMenu implements
 
     private void updateResult() {
         ItemStack output = ItemStack.EMPTY;
-        if (matchesDiamondStick()) {
-            output = new ItemStack(ModItems.DIAMOND_STICK);
+        if (matchesRubyBlock()) {
+            output = new ItemStack(ModBlocks.RUBY_BLOCK);
         }
         result.setItem(0, output);
         broadcastChanges();
     }
 
-    // Recipe: 8 diamonds surrounding 1 stick.
-    private boolean matchesDiamondStick() {
+    // Material recipe: 9 rubies -> 1 ruby block.
+    private boolean matchesRubyBlock() {
         for (int i = 0; i < GRID_SIZE; i++) {
-            if (i == 4) {
-                if (!isItem(i, Items.STICK)) return false;
-            } else if (!isItem(i, Items.DIAMOND)) {
+            if (!input.getItem(i).is(ModItems.RUBY)) {
                 return false;
             }
         }
         return true;
     }
 
-    private boolean isItem(int slot, Item item) {
-        return input.getItem(slot).is(item);
-    }
-
-    private boolean isEmpty(int slot) {
-        return input.getItem(slot).isEmpty();
-    }
-
     private void consumeIngredients(ItemStack crafted) {
-        if (crafted.is(ModItems.DIAMOND_STICK)) {
+        if (crafted.is(ModBlocks.RUBY_BLOCK.asItem())) {
             for (int i = 0; i < GRID_SIZE; i++) {
                 input.removeItem(i, 1);
             }
