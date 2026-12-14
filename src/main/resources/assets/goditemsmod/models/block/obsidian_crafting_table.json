@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "goditemsmod:block/obsidian_table_top",
+    "side": "goditemsmod:block/obsidian_table_side",
+    "bottom": "goditemsmod:block/obsidian_table_bottom"
+  }
+}
