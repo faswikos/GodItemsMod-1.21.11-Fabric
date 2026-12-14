@@ -20,3 +20,6 @@ tasks.withType(JavaCompile).configureEach { options.release = 21 }
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
+
+// Include the client-only screen classes in the default source set.
+sourceSets.main.java.srcDir 'src/client/java'

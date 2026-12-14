@@ -83,26 +83,11 @@ public final class ObsidianCraftingMenu extends AbstractContainerMenu implements
 
     private void updateResult() {
         ItemStack output = ItemStack.EMPTY;
-        if (matchesGodPickaxe()) {
-            output = new ItemStack(ModItems.GOD_PICKAXE);
-        } else if (matchesDiamondStick()) {
+        if (matchesDiamondStick()) {
             output = new ItemStack(ModItems.DIAMOND_STICK);
         }
         result.setItem(0, output);
         broadcastChanges();
-    }
-
-    // Recipe: R R R / . DiamondStick . / . DiamondStick .
-    private boolean matchesGodPickaxe() {
-        return isItem(0, ModItems.RUBY)
-                && isItem(1, ModItems.RUBY)
-                && isItem(2, ModItems.RUBY)
-                && isEmpty(3)
-                && isItem(4, ModItems.DIAMOND_STICK)
-                && isEmpty(5)
-                && isEmpty(6)
-                && isItem(7, ModItems.DIAMOND_STICK)
-                && isEmpty(8);
     }
 
     // Recipe: 8 diamonds surrounding 1 stick.
@@ -126,13 +111,7 @@ public final class ObsidianCraftingMenu extends AbstractContainerMenu implements
     }
 
     private void consumeIngredients(ItemStack crafted) {
-        if (crafted.is(ModItems.GOD_PICKAXE)) {
-            input.removeItem(0, 1);
-            input.removeItem(1, 1);
-            input.removeItem(2, 1);
-            input.removeItem(4, 1);
-            input.removeItem(7, 1);
-        } else if (crafted.is(ModItems.DIAMOND_STICK)) {
+        if (crafted.is(ModItems.DIAMOND_STICK)) {
             for (int i = 0; i < GRID_SIZE; i++) {
                 input.removeItem(i, 1);
             }
