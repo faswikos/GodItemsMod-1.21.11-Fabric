@@ -6,7 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goditemsmod:ruby_block"
+          "name": "goditemsmod:ruby"
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:set_count",
+          "count": 9
         }
       ]
     }
